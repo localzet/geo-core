@@ -1,7 +1,9 @@
 //! Deterministic, network-free comparison of independently sourced building polygons.
 #![forbid(unsafe_code)]
 mod geometry;
+mod grouping;
 mod model;
+pub use grouping::*;
 pub use model::*;
 
 use geometry::{Prepared, measure, prepare};
@@ -58,22 +60,26 @@ fn relevant(c: &Candidate) -> bool {
 /// Compare exactly two source snapshots. No coordinate edits, source fusion, or legal assignment.
 /// Invalid reference geometries suppress strong and definitive negative conclusions.
 pub fn compare(request: &Request) -> Result<Report, String> {
-    if request.schema != 1 {
+    compare_datasets(request.schema, request.mode, &request.subject, &request.reference)
+}
+
+pub(crate) fn compare_datasets(schema: u32, mode: Mode, subject: &Dataset, reference: &Dataset) -> Result<Report, String> {
+    if schema != 1 {
         return Err("unsupported request schema".into());
     }
-    let (a, b) = request.mode.kinds();
-    if request.subject.source.kind != a || request.reference.source.kind != b {
+    let (a, b) = mode.kinds();
+    if subject.source.kind != a || reference.source.kind != b {
         return Err("source kinds do not match explicit comparison mode".into());
     }
-    if request.subject.source.kind == request.reference.source.kind
-        && request.subject.source.name == request.reference.source.name
-        && request.subject.source.version == request.reference.source.version
+    if subject.source.kind == reference.source.kind
+        && subject.source.name == reference.source.name
+        && subject.source.version == reference.source.version
     {
         return Err("cannot compare a source snapshot against itself".into());
     }
-    validate_dataset(&request.subject, MAX_SUBJECTS)?;
-    validate_dataset(&request.reference, MAX_REFERENCES)?;
-    let vertices: usize = request.subject.features.iter().chain(&request.reference.features)
+    validate_dataset(subject, MAX_SUBJECTS)?;
+    validate_dataset(reference, MAX_REFERENCES)?;
+    let vertices: usize = subject.features.iter().chain(&reference.features)
         .map(|f| f.geometry.vertex_count()).sum();
     if vertices > MAX_TOTAL_VERTICES {
         return Err("total vertex limit exceeded".into());
@@ -81,7 +87,7 @@ pub fn compare(request: &Request) -> Result<Report, String> {
     let mut entries = Vec::new();
     let mut rejected = Vec::new();
     let mut excluded = 0;
-    for f in &request.reference.features {
+    for f in &reference.features {
         if f.role != GeometryRole::BuildingFootprint {
             excluded += 1;
             continue;
@@ -94,16 +100,16 @@ pub fn compare(request: &Request) -> Result<Report, String> {
     rejected.sort_by(|x,y| x.id.cmp(&y.id));
     let eligible = entries.len() + rejected.len();
     let tree = RTree::bulk_load(entries);
-    let mut matches = Vec::with_capacity(request.subject.features.len());
+    let mut matches = Vec::with_capacity(subject.features.len());
     let mut evaluations = 0;
-    let mut subjects: Vec<_> = request.subject.features.iter().collect();
+    let mut subjects: Vec<_> = subject.features.iter().collect();
     subjects.sort_by(|a,b| a.id.cmp(&b.id));
     for f in subjects {
         let mut m = Match {
             subject_id: f.id.clone(), role: f.role, status: Status::Unsupported,
             candidate_count: 0, candidates: Vec::new(), detail: None,
         };
-        if !request.mode.allows_subject(f.role) {
+        if !mode.allows_subject(f.role) {
             m.detail = Some("geometry role excluded by policy".into());
             matches.push(m);
             continue;
@@ -186,8 +192,8 @@ pub fn compare(request: &Request) -> Result<Report, String> {
         m.candidates.truncate(MAX_RETURNED);
     }
     Ok(Report {
-        schema: 1, algorithm: POLICY.into(), mode: request.mode,
-        subject_source: request.subject.source.clone(), reference_source: request.reference.source.clone(),
+        schema: 1, algorithm: POLICY.into(), mode,
+        subject_source: subject.source.clone(), reference_source: reference.source.clone(),
         legal_confirmation: false, scope: "supplied_snapshots_only".into(),
         eligible_references: eligible, excluded_references: excluded, invalid_references: rejected,
         evaluations, matches,
