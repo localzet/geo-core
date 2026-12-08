@@ -1,0 +1,1735 @@
+[
+  {
+    "name": "exact",
+    "expected": "strong_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "half",
+    "expected": "weak_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39.0005,
+                    47
+                  ],
+                  [
+                    39.0015,
+                    47
+                  ],
+                  [
+                    39.0015,
+                    47.001
+                  ],
+                  [
+                    39.0005,
+                    47.001
+                  ],
+                  [
+                    39.0005,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "boundary_touch",
+    "expected": "no_overlap",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001999999999995,
+                    47
+                  ],
+                  [
+                    39.001999999999995,
+                    47.001
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39.001,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "disjoint",
+    "expected": "no_overlap",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39.002,
+                    47
+                  ],
+                  [
+                    39.003,
+                    47
+                  ],
+                  [
+                    39.003,
+                    47.001
+                  ],
+                  [
+                    39.002,
+                    47.001
+                  ],
+                  [
+                    39.002,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "empty",
+    "expected": "no_reference_loaded",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": []
+      }
+    }
+  },
+  {
+    "name": "parcel_exclusion",
+    "expected": "no_reference_loaded",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "parcel",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "ambiguous",
+    "expected": "ambiguous",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "id": "61:44:0000001:2",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39.0005,
+                    47
+                  ],
+                  [
+                    39.001000000000005,
+                    47
+                  ],
+                  [
+                    39.001000000000005,
+                    47.001
+                  ],
+                  [
+                    39.0005,
+                    47.001
+                  ],
+                  [
+                    39.0005,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "hole",
+    "expected": "no_overlap",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ],
+                [
+                  [
+                    39.00025,
+                    47.00025
+                  ],
+                  [
+                    39.000750000000004,
+                    47.00025
+                  ],
+                  [
+                    39.000750000000004,
+                    47.000750000000004
+                  ],
+                  [
+                    39.00025,
+                    47.000750000000004
+                  ],
+                  [
+                    39.00025,
+                    47.00025
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39.0003,
+                    47.0003
+                  ],
+                  [
+                    39.0005,
+                    47.0003
+                  ],
+                  [
+                    39.0005,
+                    47.0005
+                  ],
+                  [
+                    39.0003,
+                    47.0005
+                  ],
+                  [
+                    39.0003,
+                    47.0003
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "hole_intersection",
+    "expected": "strong_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ],
+                [
+                  [
+                    39.0003,
+                    47.0003
+                  ],
+                  [
+                    39.0007,
+                    47.0003
+                  ],
+                  [
+                    39.0007,
+                    47.0007
+                  ],
+                  [
+                    39.0003,
+                    47.0007
+                  ],
+                  [
+                    39.0003,
+                    47.0003
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "multipolygon",
+    "expected": "weak_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": [
+                [
+                  [
+                    [
+                      39,
+                      47
+                    ],
+                    [
+                      39.001,
+                      47
+                    ],
+                    [
+                      39.001,
+                      47.001
+                    ],
+                    [
+                      39,
+                      47.001
+                    ],
+                    [
+                      39,
+                      47
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      39.002,
+                      47
+                    ],
+                    [
+                      39.003,
+                      47
+                    ],
+                    [
+                      39.003,
+                      47.001
+                    ],
+                    [
+                      39.002,
+                      47.001
+                    ],
+                    [
+                      39.002,
+                      47
+                    ]
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "concave",
+    "expected": "weak_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.0004
+                  ],
+                  [
+                    39.0004,
+                    47.0004
+                  ],
+                  [
+                    39.0004,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "rotated",
+    "expected": "strong_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39.0005,
+                    46.9998
+                  ],
+                  [
+                    39.0012,
+                    47.0005
+                  ],
+                  [
+                    39.0005,
+                    47.0012
+                  ],
+                  [
+                    38.9998,
+                    47.0005
+                  ],
+                  [
+                    39.0005,
+                    46.9998
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "reversed_ring",
+    "expected": "strong_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "tiny_overlap",
+    "expected": "weak_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39.000999,
+                    47
+                  ],
+                  [
+                    39.001999,
+                    47
+                  ],
+                  [
+                    39.001999,
+                    47.001
+                  ],
+                  [
+                    39.000999,
+                    47.001
+                  ],
+                  [
+                    39.000999,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "north_latitude",
+    "expected": "weak_candidate",
+    "js": true,
+    "geos": true,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    25,
+                    70
+                  ],
+                  [
+                    25.0001,
+                    70
+                  ],
+                  [
+                    25.0001,
+                    70.0001
+                  ],
+                  [
+                    25,
+                    70.0001
+                  ],
+                  [
+                    25,
+                    70
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    25.00005,
+                    70
+                  ],
+                  [
+                    25.00015,
+                    70
+                  ],
+                  [
+                    25.00015,
+                    70.0001
+                  ],
+                  [
+                    25.00005,
+                    70.0001
+                  ],
+                  [
+                    25.00005,
+                    70
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "invalid_reference",
+    "expected": "incomplete_reference",
+    "js": false,
+    "geos": false,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "fragment_subject",
+    "expected": "unsupported",
+    "js": true,
+    "geos": false,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "display_fragment",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "part_subject",
+    "expected": "unsupported",
+    "js": true,
+    "geos": false,
+    "request": {
+      "schema": 1,
+      "mode": "cartographic_to_cadastral",
+      "subject": {
+        "source": {
+          "kind": "cartographic",
+          "name": "osm",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "way/1",
+            "role": "building_part",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "reference": {
+        "source": {
+          "kind": "cadastral",
+          "name": "fixture",
+          "version": "golden-v1",
+          "provenance": "synthetic controlled fixture; not cadastral data"
+        },
+        "features": [
+          {
+            "id": "61:44:0000001:1",
+            "role": "building_footprint",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    39,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47
+                  ],
+                  [
+                    39.001,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47.001
+                  ],
+                  [
+                    39,
+                    47
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -19,3 +19,6 @@ cargo run -p localzet-geo-cli -- compare < fixtures/exact.json
 See [contract](docs/contract.md) and [roadmap](docs/roadmap.md). This is an experimental kernel, not a released package; no measured performance claim or legal conclusion.
 
 License selection pending maintainer confirmation before open-source distribution. Suggested MIT OR Apache-2.0; do not publish to crates.io yet.
+
+## Reproducibility and parity
+Rust 1.100.1 and Cargo.lock are pinned from the successful initial CI. The golden corpus compares the CLI with the exact original stand commit and independent GEOS via Shapely (test-only dependency). See `fixtures/parity-v1.json` and `docs/parity.md`. This is a finite synthetic regression corpus, not proof of arbitrary numerical parity.
