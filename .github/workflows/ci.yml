@@ -22,8 +22,8 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: rustup toolchain install 1.100.1 --profile minimal --component clippy
-      - name: Resolve new WASM dependency lockfile (bootstrap PR only)
-        run: cargo +1.100.1 generate-lockfile
+      - name: Verify lockfile captured from successful bootstrap CI
+        run: echo "569bf30b83b0a66d06b2a15858ec9dfc7a983942405bd4f8753ef1988dba7c4a  Cargo.lock" | sha256sum -c -
       - run: cargo +1.100.1 test --locked --workspace
       - run: cargo +1.100.1 clippy --locked --workspace --all-targets -- -D warnings
       - name: Verify actual CLI JSON
@@ -68,7 +68,7 @@ jobs:
           wasm-bindgen --target web --out-dir wasm-web --out-name geo_wasm target/wasm32-unknown-unknown/release/localzet_geo_wasm.wasm
       - name: Compile TypeScript SDK and verify WASM parity
         run: |
-          npm --prefix sdk/ts install --ignore-scripts --no-audit --no-fund
+          npm --prefix sdk/ts ci --ignore-scripts --no-audit --no-fund
           npm --prefix sdk/ts run build
           node tests/wasm-parity.mjs wasm-node target/debug/geo-core
       - name: Actual Chromium WASM smoke

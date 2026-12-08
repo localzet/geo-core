@@ -37,3 +37,5 @@ wasm-bindgen --target web --out-dir wasm-web --out-name geo_wasm target/wasm32-u
 npm --prefix sdk/ts ci
 npm --prefix sdk/ts run build
 ```
+
+WASM bootstrap CI 48037587604: 20 native/WASM parity cases and real Chromium passed. Cargo.lock and SDK package-lock.json are captured from this run. The pinned wasm-bindgen-cli 0.2.105 installer reports a yanked transitive build-tool dependency and future-incompatibility warnings in its own dependency tree; these are not claimed resolved. Re-evaluate the CLI pin before public distribution. Native kernel and generated WASM package are separate from that installer.
