@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/geo-core", "crates/geo-cli"]
+members = ["crates/geo-core", "crates/geo-cli", "crates/geo-wasm"]
 resolver = "2"
 
 [workspace.package]
@@ -12,3 +12,4 @@ geo = "=0.33.1"
 rstar = "=0.12.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+wasm-bindgen = "=0.2.105"
