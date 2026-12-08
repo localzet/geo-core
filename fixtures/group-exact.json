@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "left": {
+    "source": {
+      "kind": "cartographic",
+      "name": "osm",
+      "version": "synthetic-v1",
+      "provenance": "controlled fixture"
+    },
+    "features": [
+      {
+        "id": "way/1",
+        "role": "building_footprint",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                39,
+                47
+              ],
+              [
+                39.001,
+                47
+              ],
+              [
+                39.001,
+                47.001
+              ],
+              [
+                39,
+                47.001
+              ],
+              [
+                39,
+                47
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "right": {
+    "source": {
+      "kind": "cartographic",
+      "name": "overture",
+      "version": "synthetic-v1",
+      "provenance": "controlled fixture"
+    },
+    "features": [
+      {
+        "id": "gers-1",
+        "role": "building_footprint",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                39,
+                47
+              ],
+              [
+                39.001,
+                47
+              ],
+              [
+                39.001,
+                47.001
+              ],
+              [
+                39,
+                47.001
+              ],
+              [
+                39,
+                47
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

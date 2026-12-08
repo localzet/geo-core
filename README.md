@@ -22,3 +22,6 @@ License selection pending maintainer confirmation before open-source distributio
 
 ## Reproducibility and parity
 Rust 1.100.1 and Cargo.lock are pinned from the successful initial CI. The golden corpus compares the CLI with the exact original stand commit and independent GEOS via Shapely (test-only dependency). See `fixtures/parity-v1.json` and `docs/parity.md`. This is a finite synthetic regression corpus, not proof of arbitrary numerical parity.
+
+## Explicit cartographic grouping
+`cargo run --locked -p localzet-geo-cli -- group < fixtures/group-exact.json` compares two cartographic providers in both directions. Only reciprocal unique strong candidates are paired. Unpaired, invalid, excluded and limited objects remain visible. No polygon is unioned, selected as a canonical contour, or assigned a cadastral number. ML/cadastral inputs cannot enter this operation. Both directed evidence lists are preserved.

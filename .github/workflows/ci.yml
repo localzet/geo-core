@@ -28,6 +28,10 @@ jobs:
         run: |
           cargo +1.100.1 run --locked -q -p localzet-geo-cli -- compare < fixtures/exact.json > report.json
           python3 -c 'import json; d=json.load(open("report.json")); assert d["legal_confirmation"] is False and d["matches"][0]["status"]=="strong_candidate" and abs(d["matches"][0]["candidates"][0]["metrics"]["iou"]-1)<1e-6'
+      - name: Verify actual grouping CLI JSON
+        run: |
+          cargo +1.100.1 run --locked -q -p localzet-geo-cli -- group < fixtures/group-exact.json > group-report.json
+          python3 -c 'import json; d=json.load(open("group-report.json")); assert len(d["pairs"])==1 and not d["left_unpaired"] and not d["right_unpaired"] and d["legal_confirmation"] is False'
       - uses: actions/checkout@v4
         env:
           GIT_DEFAULT_HASH: sha256
@@ -61,3 +65,4 @@ jobs:
             Cargo.lock
             report.json
             parity-report.json
+            group-report.json
