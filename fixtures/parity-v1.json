@@ -1090,7 +1090,7 @@
   },
   {
     "name": "rotated",
-    "expected": "strong_candidate",
+    "expected": "weak_candidate",
     "js": true,
     "geos": true,
     "request": {
@@ -1178,7 +1178,8 @@
           }
         ]
       }
-    }
+    },
+    "expected_iou": 0.7068965517241379
   },
   {
     "name": "reversed_ring",

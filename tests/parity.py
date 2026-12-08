@@ -44,6 +44,8 @@ def main():
                 assert m["status"]==case["expected"],(m["status"],case["expected"])
                 actual={c["reference_id"]:c["metrics"] for c in m["candidates"]}
                 row["rust_status"]=m["status"]
+                if "expected_iou" in case:
+                    assert close(m["candidates"][0]["metrics"]["iou"],case["expected_iou"])
                 if case["geos"]:
                     a=shape(q["subject"]["features"][0]["geometry"])
                     assert a.is_valid

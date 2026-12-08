@@ -1,3 +1,5 @@
 # Parity v1
 
 Pinned JS reference: localzet/cadastre-map commit `86793ed8868181eda6b28a7d7b206de1783619f01eac8703ba075a5ba92b97d6`. The repository is checked out during CI; no copied implementation is vendored into this project. GEOS via Shapely independently computes intersections in the shared specified local affine projection. Ratio tolerance: absolute 2e-6; area tolerance: relative 2e-6 (absolute 2e-6 m² floor). The finite corpus includes rectangular, concave, rotated, hole, multipolygon, reversed-ring, high-latitude and near-touch cases. Invalid topology is a deliberate policy divergence; it is not repaired or treated as missing registration. Excluded subject roles are not evaluated by GEOS. Threshold-adjacent classification and real dataset benchmarks remain future work. Source labels and cadastral numbers in fixtures are synthetic.
+
+Rotated fixture: square area 1, diamond area 0.98, intersection area 0.82 (normalized units); IoU = 41/58 ≈ 0.70689655. The expected status is weak_candidate. The independent analytic score is asserted as well as both engine comparisons. No tolerance or engine changes were needed.
