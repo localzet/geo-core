@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "mode": "cartographic_to_cadastral",
+  "subject": {
+    "source": {
+      "kind": "cartographic",
+      "name": "osm",
+      "version": "synthetic-v1",
+      "provenance": "controlled fixture"
+    },
+    "features": [
+      {
+        "id": "way/1",
+        "role": "building_footprint",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                39,
+                47
+              ],
+              [
+                39.001,
+                47
+              ],
+              [
+                39.001,
+                47.001
+              ],
+              [
+                39,
+                47.001
+              ],
+              [
+                39,
+                47
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "reference": {
+    "source": {
+      "kind": "cadastral",
+      "name": "example-cadastre",
+      "version": "synthetic-v1",
+      "provenance": "controlled fixture"
+    },
+    "features": [
+      {
+        "id": "61:44:0000001:1",
+        "role": "building_footprint",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                39,
+                47
+              ],
+              [
+                39.001,
+                47
+              ],
+              [
+                39.001,
+                47.001
+              ],
+              [
+                39,
+                47.001
+              ],
+              [
+                39,
+                47
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "localzet-geo-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+geo.workspace = true
+rstar.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

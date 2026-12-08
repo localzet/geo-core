@@ -2,4 +2,20 @@
 
 Portable, deterministic Rust geospatial matching kernel. Geometry evidence only; never automatic cadastral registration or legal conclusions. Separate cadastral, cartographic, and observed/ML inputs.
 
-Initial development. License selection pending maintainer confirmation before open-source distribution.
+## First vertical slice (0.1.0 development)
+
+- Rust library and JSON CLI; no HTTP/database/network in the core.
+- Explicit two-snapshot comparison modes; roof-to-cadastre uses original cadastral polygons, never a fused cartographic baseline.
+- WGS84 2D Polygon/MultiPolygon, local affine projection for approximate metric areas, true intersection, IoU and coverage in both directions. Holes respected; invalid topology rejected rather than silently repaired.
+- R-tree candidate index, stable order, ambiguity and cross-subject competing-claim downgrade. Strict feature/vertex/overlay budgets; no candidate does not establish missing registration.
+- Source/version/provenance retained in report, source-local IDs only. Observation acquisition/method/georeferencing metadata required; values are supplied by caller, not authenticated.
+- Thresholds inherited from the stand: strong IoU ≥ 0.75, ambiguity if multiple candidates have IoU ≥ 0.2 or subject coverage ≥ 0.25. Policy `local-footprint-v1`. Deliberate differences: strict topology validation, incomplete references cannot give definitive negatives, weak competing claims block strong matches.
+
+```sh
+cargo test --workspace
+cargo run -p localzet-geo-cli -- compare < fixtures/exact.json
+```
+
+See [contract](docs/contract.md) and [roadmap](docs/roadmap.md). This is an experimental kernel, not a released package; no measured performance claim or legal conclusion.
+
+License selection pending maintainer confirmation before open-source distribution. Suggested MIT OR Apache-2.0; do not publish to crates.io yet.
