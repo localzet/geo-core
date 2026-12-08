@@ -18,3 +18,6 @@ Policy v1 uses local equirectangular approximation, shared origin for each pair.
 
 ## Group request v1
 `{schema:1,left:Dataset,right:Dataset}`; both source kinds must be cartographic and names must differ. Each side is bounded by the subject limit (4,000 features); the total vertex limit and per-direction overlay budget apply in each direction. A pair requires a unique strong claim in both directions after ambiguity and competing-claim checks. Output partitions all IDs of each source into pairs or unpaired entries, keeps both directional scores and evidence, and never produces fused geometry. Source-local IDs refer to the unchanged original inputs. Even a pair is not proof of identity. Observed-to-cadastral comparison remains a separate operation.
+
+### WASM transport
+The same request/report schemas are used as the native CLI. `compare_json` and `group_json` return serialized JSON or throw a JavaScript Error. `kernel_version` returns the crate version. The SDK provides compile-time source-kind constraints, not external metadata authentication. WASM is a synchronous bounded operation: use a dedicated Worker to avoid blocking UI; terminating the Worker is the cancellation mechanism. The wrapper does not retain data across calls and does not provide legal conclusions.

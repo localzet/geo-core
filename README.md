@@ -25,3 +25,15 @@ Rust 1.100.1 and Cargo.lock are pinned from the successful initial CI. The golde
 
 ## Explicit cartographic grouping
 `cargo run --locked -p localzet-geo-cli -- group < fixtures/group-exact.json` compares two cartographic providers in both directions. Only reciprocal unique strong candidates are paired. Unpaired, invalid, excluded and limited objects remain visible. No polygon is unioned, selected as a canonical contour, or assigned a cadastral number. ML/cadastral inputs cannot enter this operation. Both directed evidence lists are preserved.
+
+## WASM and TypeScript SDK
+The `localzet-geo-wasm` crate exports `compare_json`, `group_json`, and `kernel_version`. The TypeScript SDK accepts initialized WASM bindings and exposes the same typed operations; it contains no geometry implementation. CI builds Node and web targets, checks the full synthetic parity corpus against native CLI and runs a real Chromium smoke test. Use a Worker for nontrivial workloads: the module is synchronous and is not a network service. Invalid requests throw, not silent empty reports. Browser input is capped at 32 MiB; WASM also applies the kernel's geometry budgets. Build artifacts are experimental and not published as npm packages.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release -p localzet-geo-wasm --target wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.105 --locked
+wasm-bindgen --target web --out-dir wasm-web --out-name geo_wasm target/wasm32-unknown-unknown/release/localzet_geo_wasm.wasm
+npm --prefix sdk/ts ci
+npm --prefix sdk/ts run build
+```
