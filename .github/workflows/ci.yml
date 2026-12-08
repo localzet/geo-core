@@ -1,0 +1,36 @@
+name: Rust kernel CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: refs/heads/${{ github.head_ref || github.ref_name }}
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: cargo +stable test --workspace
+      - run: cargo +stable clippy --workspace --all-targets
+      - name: Verify actual CLI JSON
+        run: |
+          cargo +stable run -q -p localzet-geo-cli -- compare < fixtures/exact.json > report.json
+          python3 -c 'import json; d=json.load(open("report.json")); assert d["legal_confirmation"] is False and d["matches"][0]["status"]=="strong_candidate" and abs(d["matches"][0]["candidates"][0]["metrics"]["iou"]-1)<1e-6'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: initial-kernel-build-evidence
+          path: |
+            Cargo.lock
+            report.json
